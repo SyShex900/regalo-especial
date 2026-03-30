@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Baby Doll Lyrics ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Verdana', sans-serif;
+            color: white;
+        }
+
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            background-color: red;
+            transform: rotate(-45deg);
+            animation: beat 0.8s infinite;
+            margin-bottom: 50px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -50px; left: 0; }
+        .heart::after { left: 50px; top: 0; }
+
+        @keyframes beat {
+            0% { transform: scale(1) rotate(-45deg); }
+            20% { transform: scale(1.2) rotate(-45deg); }
+            40% { transform: scale(1.1) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        #lyrics {
+            font-size: 24px;
+            font-style: italic;
+            text-align: center;
+            height: 40px;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart"></div>
+    <div id="lyrics">Dale Play para empezar...</div>
+
+    <audio id="miMusica" src="baby_dont.mp3"></audio>
+    
+    <button onclick="empezar()">Reproducir ❤️</button>
+
+    <script>
+        function empezar() {
+            const audio = document.getElementById('miMusica');
+            const lyricsDiv = document.getElementById('lyrics');
+            audio.play();
+            document.querySelector('button').style.display = 'none';
+
+            // Lista de tiempos (segundos) y frases
+            const letras = [
+                { tiempo: 1.5, texto: "Baby doll..." },
+                { tiempo: 3.5, texto: "I can't move on" },
+                { tiempo: 6.0, texto: "Only you are on my mind" },
+                { tiempo: 9.0, texto: "Every day and every night..." },
+                { tiempo: 13.0, texto: "❤️ Para ti ❤️" }
+            ];
+
+            // Sincronizador
+            audio.addEventListener('timeupdate', () => {
+                let current = audio.currentTime;
+                let active = letras.filter(l => current >= l.tiempo).pop();
+                if (active) {
+                    lyricsDiv.innerText = active.texto;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
